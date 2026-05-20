@@ -1,0 +1,2345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="TankmanPro – Premium Cleaning & Home Services. Water tank cleaning, AC services, plumbing and more at your doorstep.">
+<title>TankmanPro – Premium Cleaning Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===========================
+   CSS VARIABLES & RESET
+=========================== */
+:root {
+  --bg-primary: #020408;
+  --bg-secondary: #050c14;
+  --bg-card: rgba(5,20,40,0.7);
+  --bg-glass: rgba(10,30,60,0.45);
+  --blue-deep: #0a1628;
+  --blue-mid: #0d47a1;
+  --blue-neon: #1565c0;
+  --blue-electric: #2979ff;
+  --blue-glow: #00b0ff;
+  --blue-bright: #40c4ff;
+  --accent: #00e5ff;
+  --accent2: #0091ea;
+  --text-primary: #e8f4ff;
+  --text-secondary: #7eb8e0;
+  --text-muted: #3d6a8a;
+  --border-glow: rgba(0,229,255,0.25);
+  --border-subtle: rgba(0,149,255,0.15);
+  --shadow-blue: 0 0 30px rgba(0,229,255,0.12);
+  --shadow-card: 0 8px 40px rgba(0,0,0,0.6);
+  --font-display: 'Orbitron', sans-serif;
+  --font-body: 'Rajdhani', sans-serif;
+  --font-text: 'Inter', sans-serif;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* Grid noise texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 20% -10%, rgba(21,101,192,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 110%, rgba(0,145,234,0.12) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===========================
+   PAGES SYSTEM
+=========================== */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ===========================
+   SCROLLBAR
+=========================== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--blue-electric); border-radius: 3px; }
+
+/* ===========================
+   LOADING SCREEN
+=========================== */
+#loader {
+  position: fixed; inset: 0; z-index: 9999;
+  background: var(--bg-primary);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 24px;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+#loader.hidden { opacity: 0; visibility: hidden; }
+
+.loader-logo {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  font-weight: 900;
+  letter-spacing: 6px;
+  color: var(--accent);
+  text-shadow: 0 0 30px var(--accent), 0 0 60px rgba(0,229,255,0.4);
+  animation: pulse-glow 1.5s ease-in-out infinite;
+}
+.loader-bar-wrap {
+  width: 240px; height: 3px;
+  background: rgba(0,229,255,0.1);
+  border-radius: 2px; overflow: hidden;
+}
+.loader-bar {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, var(--blue-electric), var(--accent));
+  border-radius: 2px;
+  animation: load-fill 2s ease forwards;
+  box-shadow: 0 0 12px var(--accent);
+}
+.loader-text {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 4px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+@keyframes load-fill { to { width: 100%; } }
+@keyframes pulse-glow {
+  0%,100% { text-shadow: 0 0 20px var(--accent), 0 0 40px rgba(0,229,255,0.3); }
+  50% { text-shadow: 0 0 40px var(--accent), 0 0 80px rgba(0,229,255,0.6), 0 0 120px rgba(0,229,255,0.2); }
+}
+
+/* ===========================
+   NAVBAR
+=========================== */
+#navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 0 2rem;
+  background: rgba(2,4,8,0.85);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: var(--transition);
+}
+#navbar.scrolled {
+  background: rgba(2,4,8,0.96);
+  border-bottom-color: var(--border-glow);
+  box-shadow: 0 4px 30px rgba(0,0,0,0.5), 0 1px 0 rgba(0,229,255,0.08);
+}
+
+.nav-inner {
+  max-width: 1280px; margin: 0 auto;
+  height: 72px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.nav-logo {
+  display: flex; align-items: center; gap: 12px;
+  text-decoration: none; cursor: pointer;
+}
+.nav-logo-icon {
+  width: 40px; height: 40px;
+  background: linear-gradient(135deg, var(--blue-electric), var(--accent));
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  box-shadow: 0 0 20px rgba(0,229,255,0.3);
+}
+.nav-logo-text {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--text-primary);
+}
+.nav-logo-text span { color: var(--accent); }
+
+.nav-links {
+  display: flex; align-items: center; gap: 0.25rem;
+  list-style: none;
+}
+.nav-links a, .nav-links button {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+}
+.nav-links a::after, .nav-links button::after {
+  content: '';
+  position: absolute;
+  bottom: 4px; left: 50%; right: 50%;
+  height: 1px;
+  background: var(--accent);
+  transition: var(--transition);
+  box-shadow: 0 0 8px var(--accent);
+}
+.nav-links a:hover, .nav-links button:hover,
+.nav-links a.active, .nav-links button.active {
+  color: var(--accent);
+  background: rgba(0,229,255,0.05);
+}
+.nav-links a:hover::after, .nav-links button:hover::after,
+.nav-links a.active::after, .nav-links button.active::after {
+  left: 16px; right: 16px;
+}
+
+.nav-cta {
+  background: linear-gradient(135deg, var(--blue-electric), var(--accent)) !important;
+  color: #000 !important;
+  font-weight: 700 !important;
+  padding: 8px 20px !important;
+  border-radius: 8px !important;
+  box-shadow: 0 0 20px rgba(0,229,255,0.25);
+}
+.nav-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 25px rgba(0,229,255,0.45) !important; }
+.nav-cta::after { display: none !important; }
+
+.hamburger {
+  display: none;
+  flex-direction: column; gap: 5px;
+  cursor: pointer; padding: 8px;
+  background: none; border: none;
+}
+.hamburger span {
+  display: block; width: 22px; height: 2px;
+  background: var(--accent);
+  border-radius: 1px;
+  transition: var(--transition);
+  box-shadow: 0 0 6px var(--accent);
+}
+
+.mobile-menu {
+  display: none;
+  position: fixed; top: 72px; left: 0; right: 0;
+  background: rgba(2,4,8,0.98);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-glow);
+  padding: 1.5rem 2rem;
+  z-index: 999;
+  flex-direction: column; gap: 0.5rem;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a, .mobile-menu button {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: var(--transition);
+  text-align: left;
+}
+.mobile-menu a:hover, .mobile-menu button:hover {
+  color: var(--accent);
+  background: rgba(0,229,255,0.05);
+}
+
+/* ===========================
+   BUTTONS
+=========================== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 14px 32px;
+  border-radius: var(--radius);
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  transition: left 0.5s ease;
+}
+.btn:hover::before { left: 100%; }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--blue-electric) 0%, var(--accent) 100%);
+  color: #000;
+  box-shadow: 0 4px 20px rgba(0,229,255,0.3);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 35px rgba(0,229,255,0.5);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid rgba(0,229,255,0.4);
+  box-shadow: inset 0 0 0 0 rgba(0,229,255,0.05);
+}
+.btn-outline:hover {
+  border-color: var(--accent);
+  background: rgba(0,229,255,0.08);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(0,229,255,0.2);
+}
+
+.btn-ghost {
+  background: rgba(0,229,255,0.08);
+  color: var(--accent);
+  border: 1px solid var(--border-glow);
+}
+.btn-ghost:hover { background: rgba(0,229,255,0.14); transform: translateY(-1px); }
+
+/* ===========================
+   SECTION UTILITIES
+=========================== */
+.section {
+  position: relative; z-index: 1;
+  padding: 100px 2rem;
+}
+.section-sm { padding: 60px 2rem; }
+.container { max-width: 1280px; margin: 0 auto; }
+
+.section-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding: 6px 16px;
+  border: 1px solid rgba(0,229,255,0.25);
+  border-radius: 100px;
+  margin-bottom: 1.25rem;
+  background: rgba(0,229,255,0.04);
+}
+.section-tag::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--accent);
+  animation: blink 2s ease-in-out infinite;
+}
+@keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 1.25rem;
+  color: var(--text-primary);
+}
+.section-title .highlight {
+  background: linear-gradient(135deg, var(--blue-electric), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.section-subtitle {
+  font-family: var(--font-text);
+  font-size: 1rem;
+  color: var(--text-secondary);
+  max-width: 560px;
+  line-height: 1.7;
+}
+
+/* ===========================
+   GLASS CARD
+=========================== */
+.glass-card {
+  background: var(--bg-glass);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-card), var(--shadow-blue);
+  transition: var(--transition);
+}
+.glass-card:hover {
+  border-color: rgba(0,229,255,0.35);
+  box-shadow: var(--shadow-card), 0 0 40px rgba(0,229,255,0.18);
+  transform: translateY(-4px);
+}
+
+/* ===========================
+   DIVIDER LINE
+=========================== */
+.divider {
+  width: 60px; height: 3px;
+  background: linear-gradient(90deg, var(--blue-electric), var(--accent));
+  border-radius: 2px;
+  margin: 1rem 0 1.5rem;
+  box-shadow: 0 0 12px rgba(0,229,255,0.4);
+}
+
+/* ===========================
+   PAGE: HOME / HERO
+=========================== */
+#hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 120px 2rem 80px;
+  position: relative; overflow: hidden;
+}
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(0,149,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,149,255,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: grid-drift 20s linear infinite;
+}
+@keyframes grid-drift { 0% { transform: translateY(0); } 100% { transform: translateY(60px); } }
+
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+.hero-orb-1 {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(21,101,192,0.25) 0%, transparent 70%);
+  top: -150px; right: -100px;
+  animation: float-orb 8s ease-in-out infinite;
+}
+.hero-orb-2 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(0,229,255,0.12) 0%, transparent 70%);
+  bottom: -100px; left: -50px;
+  animation: float-orb 10s ease-in-out infinite reverse;
+}
+@keyframes float-orb {
+  0%,100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-30px) scale(1.05); }
+}
+
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: 1280px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+}
+.hero-left { max-width: 620px; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  letter-spacing: 4px;
+  color: var(--accent);
+  padding: 6px 16px;
+  border: 1px solid rgba(0,229,255,0.3);
+  border-radius: 100px;
+  margin-bottom: 2rem;
+  background: rgba(0,229,255,0.05);
+  backdrop-filter: blur(10px);
+}
+.hero-badge .dot { width: 6px; height: 6px; background: #00ff88; border-radius: 50%; box-shadow: 0 0 8px #00ff88; animation: blink 2s ease-in-out infinite; }
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5.5vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  margin-bottom: 1.5rem;
+  color: var(--text-primary);
+}
+.hero-title .line1 { display: block; }
+.hero-title .line2 {
+  display: block;
+  background: linear-gradient(135deg, var(--blue-electric), var(--accent), var(--blue-bright));
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient-shift 4s ease-in-out infinite;
+  background-size: 200% 200%;
+}
+@keyframes gradient-shift {
+  0%,100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.hero-title .line3 { display: block; color: var(--text-secondary); font-size: 0.6em; font-weight: 400; font-family: var(--font-body); letter-spacing: 2px; margin-top: 0.5rem; }
+
+.hero-desc {
+  font-family: var(--font-text);
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: 2.5rem;
+  max-width: 500px;
+}
+
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+
+.hero-stats {
+  display: flex; gap: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-subtle);
+}
+.stat-item {}
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+.stat-label {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* Hero Right - Floating Service Cards */
+.hero-right {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+  position: relative;
+}
+.hero-card {
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-glass);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(20px);
+  transition: var(--transition);
+  animation: hero-card-float 6s ease-in-out infinite;
+}
+.hero-card:nth-child(2) { animation-delay: -1.5s; margin-top: 1.5rem; }
+.hero-card:nth-child(3) { animation-delay: -3s; }
+.hero-card:nth-child(4) { animation-delay: -4.5s; margin-top: 1.5rem; }
+@keyframes hero-card-float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.hero-card:hover { border-color: var(--accent); transform: translateY(-8px) scale(1.02) !important; }
+.hero-card-icon {
+  width: 44px; height: 44px;
+  background: linear-gradient(135deg, rgba(41,121,255,0.2), rgba(0,229,255,0.2));
+  border-radius: 12px;
+  border: 1px solid var(--border-glow);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+  margin-bottom: 0.75rem;
+}
+.hero-card-title {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+.hero-card-price {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ===========================
+   SERVICES SECTION
+=========================== */
+#services { background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%); }
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+.service-card {
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--blue-electric), var(--accent));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.service-card:hover::before { transform: scaleX(1); }
+
+.service-badge {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.55rem;
+  letter-spacing: 3px;
+  padding: 4px 10px;
+  border-radius: 100px;
+  margin-bottom: 1.25rem;
+  text-transform: uppercase;
+}
+.badge-tank { background: rgba(41,121,255,0.15); color: var(--blue-electric); border: 1px solid rgba(41,121,255,0.3); }
+.badge-repair { background: rgba(0,229,255,0.1); color: var(--accent); border: 1px solid rgba(0,229,255,0.25); }
+.badge-plumb { background: rgba(0,145,234,0.15); color: var(--accent2); border: 1px solid rgba(0,145,234,0.3); }
+
+.service-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  filter: drop-shadow(0 0 12px rgba(0,229,255,0.3));
+}
+.service-name {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.5px;
+}
+.service-desc {
+  font-family: var(--font-text);
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+.service-price {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 1.25rem;
+}
+.service-price .currency { font-size: 0.85rem; vertical-align: super; color: var(--text-secondary); margin-right: 2px; }
+.service-price .unit { font-size: 0.65rem; color: var(--text-muted); letter-spacing: 2px; margin-left: 4px; }
+
+.service-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle);
+}
+.service-rating { font-family: var(--font-body); font-size: 0.8rem; color: var(--text-muted); }
+.service-rating span { color: #ffc107; }
+
+.add-to-cart-btn {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(0,229,255,0.35);
+  background: rgba(0,229,255,0.06);
+  color: var(--accent);
+  cursor: pointer;
+  transition: var(--transition);
+}
+.add-to-cart-btn:hover {
+  background: rgba(0,229,255,0.15);
+  border-color: var(--accent);
+  box-shadow: 0 0 16px rgba(0,229,255,0.2);
+}
+
+/* ===========================
+   WHY CHOOSE US
+=========================== */
+#why { background: var(--bg-secondary); }
+.why-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem; margin-top: 3rem;
+}
+.why-card {
+  padding: 2rem 1.5rem; text-align: center;
+}
+.why-icon {
+  width: 64px; height: 64px;
+  background: linear-gradient(135deg, rgba(41,121,255,0.15), rgba(0,229,255,0.15));
+  border: 1px solid var(--border-glow);
+  border-radius: 18px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem;
+  margin: 0 auto 1.25rem;
+  transition: var(--transition);
+}
+.why-card:hover .why-icon {
+  background: linear-gradient(135deg, rgba(41,121,255,0.3), rgba(0,229,255,0.3));
+  box-shadow: 0 0 25px rgba(0,229,255,0.25);
+  transform: scale(1.1) rotate(-5deg);
+}
+.why-title {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
+}
+.why-text {
+  font-family: var(--font-text);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ===========================
+   COVERAGE / BOOKING PAGE
+=========================== */
+.locations-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem; margin-top: 3rem;
+}
+.location-card {
+  padding: 1.75rem;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+.location-card:hover { text-decoration: none; }
+.loc-flag { font-size: 2rem; }
+.loc-name {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--text-primary);
+}
+.loc-meta {
+  font-family: var(--font-text);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.loc-status {
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  letter-spacing: 2px;
+  padding: 4px 10px;
+  border-radius: 100px;
+  border: 1px solid rgba(0,255,136,0.3);
+  background: rgba(0,255,136,0.08);
+  color: #00ff88;
+}
+.loc-status.coming-soon {
+  border-color: rgba(255,193,7,0.3);
+  background: rgba(255,193,7,0.08);
+  color: #ffc107;
+}
+
+/* ===========================
+   BOOKING FORM
+=========================== */
+.booking-section {
+  max-width: 680px; margin: 0 auto;
+}
+.form-glass {
+  padding: 2.5rem;
+}
+.form-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1.25rem; margin-bottom: 1.25rem;
+}
+.form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+.form-group.full { grid-column: 1/-1; }
+.form-label {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.form-input, .form-select, .form-textarea {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  background: rgba(0,0,0,0.4);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  transition: var(--transition);
+  outline: none;
+  width: 100%;
+  -webkit-appearance: none;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: rgba(0,229,255,0.5);
+  box-shadow: 0 0 0 3px rgba(0,229,255,0.08), 0 0 20px rgba(0,229,255,0.1);
+  background: rgba(0,20,40,0.6);
+}
+.form-input::placeholder, .form-textarea::placeholder { color: var(--text-muted); }
+.form-select { cursor: pointer; }
+.form-select option { background: #050c14; }
+.form-textarea { resize: vertical; min-height: 120px; }
+
+/* ===========================
+   ABOUT PAGE
+=========================== */
+.team-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem; margin-top: 3rem;
+}
+.team-card {
+  padding: 2.5rem;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.team-avatar {
+  width: 100px; height: 100px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue-mid), var(--blue-glow));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+  border: 2px solid var(--border-glow);
+  box-shadow: 0 0 30px rgba(0,229,255,0.2);
+  position: relative;
+}
+.team-avatar::after {
+  content: '';
+  position: absolute; inset: -4px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: linear-gradient(135deg, var(--blue-electric), var(--accent)) border-box;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+}
+.team-name {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+  letter-spacing: 2px;
+}
+.team-role {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.25rem;
+}
+.team-bio {
+  font-family: var(--font-text);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* Mission & Vision */
+.mv-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem;
+}
+.mv-card {
+  padding: 2.5rem;
+  position: relative; overflow: hidden;
+}
+.mv-card::before {
+  content: '';
+  position: absolute; top: -60px; right: -60px;
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,229,255,0.08) 0%, transparent 70%);
+}
+.mv-num {
+  font-family: var(--font-display);
+  font-size: 5rem;
+  font-weight: 900;
+  color: rgba(0,229,255,0.05);
+  position: absolute; top: 1rem; right: 1.5rem;
+  line-height: 1;
+}
+.mv-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 1rem;
+  letter-spacing: 2px;
+}
+.mv-text {
+  font-family: var(--font-text);
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* ===========================
+   TRUSTED CLEANERS PAGE
+=========================== */
+.cleaner-features {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem; margin-top: 3rem;
+}
+.cleaner-feature {
+  padding: 2rem;
+  display: flex; gap: 1.25rem; align-items: flex-start;
+}
+.cf-icon {
+  width: 48px; height: 48px; flex-shrink: 0;
+  background: linear-gradient(135deg, rgba(41,121,255,0.15), rgba(0,229,255,0.15));
+  border: 1px solid var(--border-glow);
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+}
+.cf-title {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.5px;
+  margin-bottom: 0.5rem;
+}
+.cf-text {
+  font-family: var(--font-text);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.iso-banner {
+  margin-top: 4rem; padding: 3rem;
+  text-align: center;
+  background: linear-gradient(135deg, rgba(41,121,255,0.08), rgba(0,229,255,0.06));
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(20px);
+}
+.iso-badge {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 900;
+  color: var(--accent);
+  text-shadow: 0 0 40px rgba(0,229,255,0.4);
+  letter-spacing: 4px;
+  margin-bottom: 0.75rem;
+}
+.iso-sub {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+/* ===========================
+   CONTACT PAGE
+=========================== */
+.contact-grid {
+  display: grid; grid-template-columns: 1fr 1.6fr; gap: 3rem; align-items: start;
+  margin-top: 3rem;
+}
+.contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+.contact-item {
+  padding: 1.5rem;
+  display: flex; gap: 1rem; align-items: flex-start;
+}
+.contact-item-icon {
+  width: 44px; height: 44px; flex-shrink: 0;
+  background: rgba(0,229,255,0.08);
+  border: 1px solid var(--border-glow);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+}
+.contact-item-label {
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.25rem;
+}
+.contact-item-value {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.social-links { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.social-btn {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(0,229,255,0.04);
+  color: var(--text-secondary);
+  transition: var(--transition);
+}
+.social-btn:hover {
+  color: var(--accent);
+  border-color: var(--border-glow);
+  background: rgba(0,229,255,0.08);
+  transform: translateY(-2px);
+}
+
+/* ===========================
+   MY ACCOUNT / LOGIN
+=========================== */
+.auth-wrap {
+  max-width: 500px; margin: 0 auto;
+}
+.auth-tabs {
+  display: flex; margin-bottom: 2rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.auth-tab {
+  flex: 1; padding: 14px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: none; border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+}
+.auth-tab::after {
+  content: '';
+  position: absolute; bottom: -1px; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--blue-electric), var(--accent));
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+  box-shadow: 0 0 10px var(--accent);
+}
+.auth-tab.active { color: var(--accent); }
+.auth-tab.active::after { transform: scaleX(1); }
+.auth-panel { display: none; }
+.auth-panel.active { display: block; }
+
+/* ===========================
+   CART / CHECKOUT
+=========================== */
+.cart-layout {
+  display: grid; grid-template-columns: 1fr 360px; gap: 2rem; align-items: start;
+  margin-top: 2rem;
+}
+.cart-table {
+  border-collapse: collapse; width: 100%;
+}
+.cart-table th {
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 0 1rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.cart-table td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  vertical-align: middle;
+}
+.cart-table td:first-child { color: var(--text-primary); font-weight: 600; }
+.cart-price { color: var(--accent) !important; font-family: var(--font-display) !important; }
+.qty-control {
+  display: flex; align-items: center; gap: 8px;
+}
+.qty-btn {
+  width: 28px; height: 28px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(0,229,255,0.05);
+  border-radius: 6px;
+  color: var(--accent);
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: var(--transition);
+}
+.qty-btn:hover { background: rgba(0,229,255,0.15); border-color: var(--border-glow); }
+.qty-num {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  min-width: 24px; text-align: center;
+}
+.remove-btn {
+  background: none; border: none;
+  color: rgba(255,100,100,0.6);
+  cursor: pointer; font-size: 1.1rem;
+  transition: var(--transition); padding: 4px;
+}
+.remove-btn:hover { color: #ff6464; transform: scale(1.2); }
+
+.cart-summary { padding: 2rem; position: sticky; top: 100px; }
+.summary-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+.summary-row:last-of-type { border-bottom: none; }
+.summary-total {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+.summary-label { font-weight: 600; color: var(--text-primary); }
+
+/* ===========================
+   TOAST NOTIFICATION
+=========================== */
+#toast {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 9000;
+  padding: 14px 24px;
+  background: rgba(5,20,40,0.95);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius);
+  backdrop-filter: blur(20px);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--accent);
+  transform: translateY(100px);
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+  box-shadow: var(--shadow-blue);
+  display: flex; align-items: center; gap: 10px;
+}
+#toast.show { transform: translateY(0); opacity: 1; }
+
+/* ===========================
+   FOOTER
+=========================== */
+#footer {
+  background: var(--bg-primary);
+  border-top: 1px solid var(--border-subtle);
+  padding: 4rem 2rem 2rem;
+  position: relative; z-index: 1;
+}
+.footer-inner {
+  max-width: 1280px; margin: 0 auto;
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+  margin-bottom: 3rem;
+}
+.footer-brand { }
+.footer-logo-text {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+.footer-logo-text span { color: var(--accent); }
+.footer-desc {
+  font-family: var(--font-text);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  max-width: 280px;
+  margin-bottom: 1.5rem;
+}
+.footer-socials { display: flex; gap: 0.75rem; }
+.footer-social {
+  width: 36px; height: 36px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(0,229,255,0.04);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  text-decoration: none;
+  color: var(--text-muted);
+  transition: var(--transition);
+}
+.footer-social:hover {
+  color: var(--accent);
+  border-color: var(--border-glow);
+  background: rgba(0,229,255,0.1);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,229,255,0.15);
+}
+
+.footer-col-title {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.25rem;
+}
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+.footer-links a, .footer-links button {
+  font-family: var(--font-text);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  background: none; border: none;
+  cursor: pointer; text-align: left;
+  transition: var(--transition);
+  padding: 0;
+}
+.footer-links a:hover, .footer-links button:hover { color: var(--accent); padding-left: 6px; }
+
+.footer-bottom {
+  max-width: 1280px; margin: 0 auto;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 1rem;
+}
+.footer-copy {
+  font-family: var(--font-text);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.footer-copy span { color: var(--accent); }
+.footer-phone {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 2px;
+  text-decoration: none;
+}
+.footer-phone:hover { text-shadow: 0 0 12px var(--accent); }
+
+/* ===========================
+   WHATSAPP FAB
+=========================== */
+#whatsapp-fab {
+  position: fixed; bottom: 2rem; left: 2rem; z-index: 8000;
+  width: 52px; height: 52px;
+  background: #25d366;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+  text-decoration: none;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+  transition: var(--transition);
+  animation: bounce-fab 3s ease-in-out infinite;
+}
+#whatsapp-fab:hover {
+  transform: scale(1.15);
+  box-shadow: 0 6px 30px rgba(37,211,102,0.6);
+}
+@keyframes bounce-fab {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* ===========================
+   ANIMATIONS
+=========================== */
+.fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+.stagger-1 { transition-delay: 0.1s; }
+.stagger-2 { transition-delay: 0.2s; }
+.stagger-3 { transition-delay: 0.3s; }
+.stagger-4 { transition-delay: 0.4s; }
+.stagger-5 { transition-delay: 0.5s; }
+.stagger-6 { transition-delay: 0.6s; }
+.stagger-7 { transition-delay: 0.7s; }
+.stagger-8 { transition-delay: 0.8s; }
+
+/* Hex background pattern for cleaners page */
+.hex-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='52' viewBox='0 0 60 52'%3E%3Cpath d='M30 0L60 17.3V34.7L30 52L0 34.7V17.3Z' fill='none' stroke='rgba(0,229,255,0.04)' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 60px 52px;
+}
+
+/* ===========================
+   PAGE HEADER
+=========================== */
+.page-header {
+  padding: 140px 2rem 60px;
+  text-align: center;
+  position: relative;
+  background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+  overflow: hidden;
+}
+.page-header::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(0,149,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,149,255,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.page-header-content { position: relative; z-index: 1; }
+.breadcrumb {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+.breadcrumb span { color: var(--accent); }
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+@media (max-width: 1024px) {
+  .hero-content { grid-template-columns: 1fr; gap: 3rem; }
+  .hero-right { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .cart-layout { grid-template-columns: 1fr; }
+  .mv-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .section { padding: 70px 1.25rem; }
+  .hero-right { grid-template-columns: 1fr 1fr; }
+  .hero-stats { gap: 1.5rem; }
+  .form-grid { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .team-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .hero-right { display: none; }
+  .hero-actions { flex-direction: column; }
+  .cart-layout { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">TANKMAN<span style="color:var(--blue-electric)">PRO</span></div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+  <div class="loader-text">Initializing Systems</div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a class="nav-logo" onclick="showPage('home')">
+      <div class="nav-logo-icon">💧</div>
+      <div class="nav-logo-text">TANKMAN<span>PRO</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><button onclick="showPage('home')" class="active" id="nav-home">Home</button></li>
+      <li><button onclick="showPage('booking')" id="nav-booking">Booking</button></li>
+      <li><button onclick="showPage('services')" id="nav-services">Services</button></li>
+      <li><button onclick="showPage('cleaners')" id="nav-cleaners">Our Team</button></li>
+      <li><button onclick="showPage('mission')" id="nav-mission">Mission</button></li>
+      <li><button onclick="showPage('about')" id="nav-about">About</button></li>
+      <li><button onclick="showPage('contact')" id="nav-contact">Contact</button></li>
+      <li><button onclick="showPage('account')" id="nav-account">My Account</button></li>
+      <li><button onclick="showPage('cart')" class="nav-cta" id="nav-cart">🛒 Cart <span id="cart-badge" style="background:var(--accent);color:#000;border-radius:50%;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:700;margin-left:4px;">0</span></button></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button onclick="showPage('home');toggleMobileMenu()">Home</button>
+  <button onclick="showPage('booking');toggleMobileMenu()">Booking</button>
+  <button onclick="showPage('services');toggleMobileMenu()">Services</button>
+  <button onclick="showPage('cleaners');toggleMobileMenu()">Our Team</button>
+  <button onclick="showPage('mission');toggleMobileMenu()">Mission & Vision</button>
+  <button onclick="showPage('about');toggleMobileMenu()">About Us</button>
+  <button onclick="showPage('contact');toggleMobileMenu()">Contact</button>
+  <button onclick="showPage('account');toggleMobileMenu()">My Account</button>
+  <button onclick="showPage('cart');toggleMobileMenu()" style="color:var(--accent)">🛒 Cart</button>
+</div>
+
+<!-- ========================
+     PAGE: HOME
+========================= -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-content container">
+      <div class="hero-left">
+        <div class="hero-badge"><span class="dot"></span> Live Services Available</div>
+        <h1 class="hero-title">
+          <span class="line1">PREMIUM</span>
+          <span class="line2">CLEANING SERVICES</span>
+          <span class="line3">At Your Doorstep — Just One Call Away</span>
+        </h1>
+        <p class="hero-desc">TankmanPro delivers professional water tank cleaning, appliance repair, and home services directly to you. Certified experts, transparent pricing, guaranteed hygiene.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="showPage('booking')">⚡ Book Service Now</button>
+          <a class="btn btn-outline" href="tel:+919648175639">📞 Call Now</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num">500+</div>
+            <div class="stat-label">Tanks Cleaned</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">8+</div>
+            <div class="stat-label">States Covered</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">ISO</div>
+            <div class="stat-label">Certified Team</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-card">
+          <div class="hero-card-icon">💧</div>
+          <div class="hero-card-title">Water Tank<br>500–750L</div>
+          <div class="hero-card-price">₹499</div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-icon">❄️</div>
+          <div class="hero-card-title">AC Service &amp; Repair</div>
+          <div class="hero-card-price">₹599</div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-icon">🔧</div>
+          <div class="hero-card-title">Plumber Services</div>
+          <div class="hero-card-price">On Quote</div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-icon">🌀</div>
+          <div class="hero-card-title">Washing Machine Service</div>
+          <div class="hero-card-price">On Quote</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES PREVIEW -->
+  <section class="section" id="services-preview" style="background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);">
+    <div class="container">
+      <div class="fade-in">
+        <div class="section-tag">Our Services</div>
+        <h2 class="section-title">Professional <span class="highlight">Cleaning & Repair</span><br>Services</h2>
+        <div class="divider"></div>
+        <p class="section-subtitle">From water tank cleaning to appliance repair — we handle everything with certified professionals and guaranteed satisfaction.</p>
+      </div>
+      <div class="services-grid" id="home-services-grid">
+        <!-- Injected by JS -->
+      </div>
+      <div style="text-align:center; margin-top:3rem;">
+        <button class="btn btn-outline" onclick="showPage('services')">View All Services →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section class="section" id="why" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="fade-in" style="text-align:center; max-width:560px; margin: 0 auto 3rem;">
+        <div class="section-tag">Why TankmanPro</div>
+        <h2 class="section-title">Built on <span class="highlight">Trust</span> & Expertise</h2>
+        <div class="divider" style="margin: 1rem auto 0;"></div>
+      </div>
+      <div class="why-grid">
+        <div class="why-card glass-card fade-in stagger-1">
+          <div class="why-icon">🛡️</div>
+          <div class="why-title">ISO Certified</div>
+          <div class="why-text">Our entire cleaning team is ISO certified, ensuring the highest standard of service every single time.</div>
+        </div>
+        <div class="why-card glass-card fade-in stagger-2">
+          <div class="why-icon">🔍</div>
+          <div class="why-title">Background Verified</div>
+          <div class="why-text">Every professional is background checked and reference verified before joining our network.</div>
+        </div>
+        <div class="why-card glass-card fade-in stagger-3">
+          <div class="why-icon">🏠</div>
+          <div class="why-title">Doorstep Service</div>
+          <div class="why-text">We come to you. Book online or by phone and our team arrives at your scheduled time.</div>
+        </div>
+        <div class="why-card glass-card fade-in stagger-4">
+          <div class="why-icon">💰</div>
+          <div class="why-title">Transparent Pricing</div>
+          <div class="why-text">No hidden charges. Clear upfront pricing with no surprises — what you see is what you pay.</div>
+        </div>
+        <div class="why-card glass-card fade-in stagger-5">
+          <div class="why-icon">⚡</div>
+          <div class="why-title">Fast Response</div>
+          <div class="why-text">Quick scheduling and prompt service. Most bookings confirmed within 2 hours.</div>
+        </div>
+        <div class="why-card glass-card fade-in stagger-6">
+          <div class="why-icon">🌟</div>
+          <div class="why-title">5 Years Experience</div>
+          <div class="why-text">Founder with 5+ years of entrepreneurial experience across 8+ states in India.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="section-sm" style="padding: 60px 2rem;">
+    <div class="container">
+      <div style="padding: 3.5rem; border-radius: var(--radius-lg); background: linear-gradient(135deg, rgba(21,101,192,0.2), rgba(0,229,255,0.1)); border: 1px solid var(--border-glow); text-align: center; backdrop-filter: blur(20px); position: relative; overflow: hidden;">
+        <div style="position:absolute;top:-80px;right:-80px;width:300px;height:300px;background:radial-gradient(circle,rgba(0,229,255,0.08) 0%,transparent 70%);pointer-events:none;"></div>
+        <div class="section-tag" style="justify-content:center;">Ready to Book?</div>
+        <h2 class="section-title" style="max-width:600px;margin:0 auto 1rem;">Get Clean & Healthy Spaces <span class="highlight">Today</span></h2>
+        <p style="font-family:var(--font-text);color:var(--text-secondary);margin-bottom:2rem;font-size:1rem;">Call us or book online. Our team is ready to serve you across Delhi, Maharashtra, Rajasthan and more.</p>
+        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="showPage('booking')">⚡ Book Now</button>
+          <a class="btn btn-outline" href="tel:+919648175639">📞 +91 9648175639</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- end page-home -->
+
+<!-- ========================
+     PAGE: SERVICES
+========================= -->
+<div class="page" id="page-services">
+  <div class="page-header">
+    <div class="page-header-content">
+      <div class="breadcrumb">Home <span>/ Services</span></div>
+      <div class="section-tag" style="justify-content:center; display:flex; width:fit-content; margin: 0 auto 1rem;">All Services</div>
+      <h1 class="section-title" style="margin:0 auto; max-width:600px; text-align:center;">Our <span class="highlight">Service</span> Catalog</h1>
+      <p style="font-family:var(--font-text);color:var(--text-secondary);max-width:500px;margin:1rem auto 0;text-align:center;">Professional certified services for home & building hygiene — water tanks, appliances, plumbing and more.</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="services-grid" id="all-services-grid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ========================
+     PAGE: BOOKING
+========================= -->
+<div class="page" id="page-booking">
+  <div class="page-header">
+    <div class="page-header-content">
+      <div class="breadcrumb">Home <span>/ Booking</span></div>
+      <div class="section-tag" style="justify-content:center; display:flex; width:fit-content; margin: 0 auto 1rem;">Book a Service</div>
+      <h1 class="section-title" style="margin:0 auto; max-width:600px; text-align:center;">Select Your <span class="highlight">Location</span></h1>
+      <p style="font-family:var(--font-text);color:var(--text-secondary);max-width:460px;margin:1rem auto 0;text-align:center;">We're expanding across India. Choose your city to view available services and schedule your booking.</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <!-- Locations -->
+      <div class="fade-in">
+        <div class="section-tag">Coverage Area</div>
+        <h2 class="section-title">Where We <span class="highlight">Operate</span></h2>
+        <div class="divider"></div>
+      </div>
+      <div class="locations-grid">
+        <div class="location-card glass-card fade-in stagger-1" onclick="openBookingForm('Delhi')">
+          <div class="loc-flag">🏛️</div>
+          <div><div class="loc-name">Delhi</div><div class="loc-meta">All areas covered</div></div>
+          <div class="loc-status">Active</div>
+        </div>
+        <div class="location-card glass-card fade-in stagger-2" onclick="openBookingForm('Maharashtra')">
+          <div class="loc-flag">🌊</div>
+          <div><div class="loc-name">Maharashtra</div><div class="loc-meta">Mumbai & surrounding</div></div>
+          <div class="loc-status">Active</div>
+        </div>
+        <div class="location-card glass-card fade-in stagger-3" onclick="openBookingForm('Rajasthan')">
+          <div class="loc-flag">🏜️</div>
+          <div><div class="loc-name">Rajasthan</div><div class="loc-meta">Jaipur & districts</div></div>
+          <div class="loc-status">Active</div>
+        </div>
+        <div class="location-card glass-card fade-in stagger-4" onclick="openBookingForm('Bareilly')">
+          <div class="loc-flag">🏙️</div>
+          <div><div class="loc-name">Bareilly</div><div class="loc-meta">City & outskirts</div></div>
+          <div class="loc-status">Active</div>
+        </div>
+        <div class="location-card glass-card fade-in stagger-5" onclick="openBookingForm('Bihar')">
+          <div class="loc-flag">🌿</div>
+          <div><div class="loc-name">Bihar</div><div class="loc-meta">Patna & districts</div></div>
+          <div class="loc-status">Active</div>
+        </div>
+        <div class="location-card glass-card fade-in stagger-6" onclick="openBookingForm('Shahjahanpur')">
+          <div class="loc-flag">🏘️</div>
+          <div><div class="loc-name">Shahjahanpur</div><div class="loc-meta">Full coverage</div></div>
+          <div class="loc-status">Active</div>
+        </div>
+        <div class="location-card glass-card fade-in stagger-7" onclick="openBookingForm('Sitapur')">
+          <div class="loc-flag">🌾</div>
+          <div><div class="loc-name">Sitapur</div><div class="loc-meta">Full coverage</div></div>
+          <div class="loc-status">Active</div>
+        </div>
+        <div class="location-card glass-card fade-in stagger-8" style="opacity:0.6; cursor:not-allowed;">
+          <div class="loc-flag">🚀</div>
+          <div><div class="loc-name">More Cities</div><div class="loc-meta">Coming soon</div></div>
+          <div class="loc-status coming-soon">Coming Soon</div>
+        </div>
+      </div>
+
+      <!-- Booking Form -->
+      <div class="booking-section" style="margin-top:5rem;" id="booking-form-section">
+        <div class="fade-in">
+          <div class="section-tag">Quick Booking</div>
+          <h2 class="section-title">Schedule <span class="highlight">Your Service</span></h2>
+          <div class="divider"></div>
+        </div>
+        <div class="glass-card form-glass fade-in">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input class="form-input" type="text" placeholder="Your full name" id="book-name">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number</label>
+              <input class="form-input" type="tel" placeholder="+91 XXXXX XXXXX" id="book-phone">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <input class="form-input" type="email" placeholder="you@example.com" id="book-email">
+            </div>
+            <div class="form-group">
+              <label class="form-label">City / Location</label>
+              <select class="form-select form-input" id="book-city">
+                <option value="">Select City</option>
+                <option>Delhi</option>
+                <option>Maharashtra</option>
+                <option>Rajasthan</option>
+                <option>Bareilly</option>
+                <option>Bihar</option>
+                <option>Shahjahanpur</option>
+                <option>Sitapur</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Service Required</label>
+              <select class="form-select form-input" id="book-service">
+                <option value="">Select Service</option>
+                <option>Water Tank Cleaning (500–750L)</option>
+                <option>Water Tank Cleaning (1000–1500L)</option>
+                <option>Water Tank Cleaning (2000–3000L)</option>
+                <option>Water Tank Cleaning (4000–5000L)</option>
+                <option>AC Service</option>
+                <option>Washing Machine Service</option>
+                <option>Refrigerator Service</option>
+                <option>Plumber Services</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Preferred Date</label>
+              <input class="form-input" type="date" id="book-date">
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Address / Additional Notes</label>
+              <textarea class="form-textarea" placeholder="Your full address and any special instructions..." id="book-address"></textarea>
+            </div>
+          </div>
+          <button class="btn btn-primary" style="width:100%;" onclick="submitBooking()">⚡ Confirm Booking Request</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ========================
+     PAGE: CLEANERS
+========================= -->
+<div class="page" id="page-cleaners">
+  <div class="page-header hex-bg">
+    <div class="page-header-content">
+      <div class="breadcrumb">Home <span>/ Our Team</span></div>
+      <div class="section-tag" style="justify-content:center; display:flex; width:fit-content; margin: 0 auto 1rem;">Verified Professionals</div>
+      <h1 class="section-title" style="margin:0 auto; max-width:700px; text-align:center;">Finding <span class="highlight">Trusted Cleaners</span> For You</h1>
+      <p style="font-family:var(--font-text);color:var(--text-secondary);max-width:560px;margin:1rem auto 0;text-align:center;">We know inviting someone into your home is a big deal. All TankmanPro team members are carefully vetted so we choose the right person to care for your home and building.</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="fade-in" style="text-align:center; margin-bottom:1rem;">
+        <h2 class="section-title">We <span class="highlight">Guarantee</span> Your Cleaner Will Always Be</h2>
+      </div>
+      <div class="cleaner-features">
+        <div class="cleaner-feature glass-card fade-in stagger-1">
+          <div class="cf-icon">🏆</div>
+          <div>
+            <div class="cf-title">Experienced & Professional</div>
+            <div class="cf-text">Every cleaner undergoes rigorous training and brings real-world cleaning expertise to every job.</div>
+          </div>
+        </div>
+        <div class="cleaner-feature glass-card fade-in stagger-2">
+          <div class="cf-icon">🔍</div>
+          <div>
+            <div class="cf-title">Background & Reference Checked</div>
+            <div class="cf-text">Full background verification and reference checks are completed before any cleaner joins our team.</div>
+          </div>
+        </div>
+        <div class="cleaner-feature glass-card fade-in stagger-3">
+          <div class="cf-icon">🤝</div>
+          <div>
+            <div class="cf-title">Interviewed In-Person</div>
+            <div class="cf-text">We meet every professional in person to ensure they meet our values, skills, and character standards.</div>
+          </div>
+        </div>
+        <div class="cleaner-feature glass-card fade-in stagger-4">
+          <div class="cf-icon">🛡️</div>
+          <div>
+            <div class="cf-title">Fully Insured</div>
+            <div class="cf-text">All cleaners operate with insurance coverage, giving you complete peace of mind during every service.</div>
+          </div>
+        </div>
+        <div class="cleaner-feature glass-card fade-in stagger-5">
+          <div class="cf-icon">📋</div>
+          <div>
+            <div class="cf-title">Trained on Protocols</div>
+            <div class="cf-text">Our team is trained on hygiene protocols, equipment handling, and customer communication standards.</div>
+          </div>
+        </div>
+        <div class="cleaner-feature glass-card fade-in stagger-6">
+          <div class="cf-icon">⭐</div>
+          <div>
+            <div class="cf-title">Rated & Reviewed</div>
+            <div class="cf-text">Customer feedback shapes our team. Consistently top-rated cleaners handle your most important bookings.</div>
+          </div>
+        </div>
+      </div>
+      <div class="iso-banner fade-in">
+        <div class="iso-badge">ISO CERTIFIED</div>
+        <div class="iso-sub">International Organization for Standardization — Quality Assured</div>
+        <p style="font-family:var(--font-text);color:var(--text-secondary);max-width:500px;margin:1.5rem auto 0;font-size:0.9rem;">TankmanPro operates under ISO quality management principles, ensuring every service delivery meets globally recognized standards of cleanliness and professionalism.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ========================
+     PAGE: MISSION & VISION
+========================= -->
+<div class="page" id="page-mission">
+  <div class="page-header">
+    <div class="page-header-content">
+      <div class="breadcrumb">Home <span>/ Mission & Vision</span></div>
+      <div class="section-tag" style="justify-content:center; display:flex; width:fit-content; margin: 0 auto 1rem;">Our Purpose</div>
+      <h1 class="section-title" style="margin:0 auto; max-width:600px; text-align:center;">Mission & <span class="highlight">Vision</span></h1>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="mv-grid fade-in">
+        <div class="glass-card mv-card">
+          <div class="mv-num">01</div>
+          <div class="mv-title">🎯 Our Mission</div>
+          <div class="mv-text">TankmanPro is established with a mission of fixing up an easy way to be clean and healthy in this busy world — taking responsibility for cleaning and providing a healthy, hygienic lifestyle while also creating employment opportunities in society.<br><br>We don't panic on failures — we gain experience and move forward for enhancing customer experience.</div>
+        </div>
+        <div class="glass-card mv-card">
+          <div class="mv-num">02</div>
+          <div class="mv-title">🔭 Our Vision</div>
+          <div class="mv-text">TankmanPro's vision is to start a good relationship between people and their hygiene. With helping to fix this, TankmanPro is also focusing on providing employment to society.<br><br>We envision a future where every home and building in India has access to professional, affordable cleaning services — creating a healthier nation and more jobs.</div>
+        </div>
+      </div>
+      <div style="margin-top:4rem;">
+        <div class="why-grid">
+          <div class="why-card glass-card fade-in stagger-1">
+            <div class="why-icon">🌱</div>
+            <div class="why-title">Social Impact</div>
+            <div class="why-text">Creating employment opportunities across 8+ states, empowering local workers with dignified livelihoods.</div>
+          </div>
+          <div class="why-card glass-card fade-in stagger-2">
+            <div class="why-icon">💧</div>
+            <div class="why-title">Hygiene First</div>
+            <div class="why-text">Every service is delivered with a commitment to making India's homes safer and healthier places to live.</div>
+          </div>
+          <div class="why-card glass-card fade-in stagger-3">
+            <div class="why-icon">🚀</div>
+            <div class="why-title">Innovation</div>
+            <div class="why-text">Continuously improving service delivery, technology, and training to stay ahead in the cleaning industry.</div>
+          </div>
+          <div class="why-card glass-card fade-in stagger-4">
+            <div class="why-icon">🤲</div>
+            <div class="why-title">Community</div>
+            <div class="why-text">Building trust between service providers and customers, creating a community of cleanliness across India.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ========================
+     PAGE: ABOUT
+========================= -->
+<div class="page" id="page-about">
+  <div class="page-header">
+    <div class="page-header-content">
+      <div class="breadcrumb">Home <span>/ About Us</span></div>
+      <div class="section-tag" style="justify-content:center; display:flex; width:fit-content; margin: 0 auto 1rem;">Our Story</div>
+      <h1 class="section-title" style="margin:0 auto; max-width:600px; text-align:center;">About <span class="highlight">TankmanPro</span></h1>
+      <p style="font-family:var(--font-text);color:var(--text-secondary);max-width:560px;margin:1rem auto 0;text-align:center;">A service-based company on a mission to provide healthy living through professional cleaning services and meaningful employment.</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="fade-in" style="margin-bottom:3rem;">
+        <div class="section-tag">Leadership Team</div>
+        <h2 class="section-title">Meet the <span class="highlight">Founders</span></h2>
+        <div class="divider"></div>
+      </div>
+      <div class="team-grid">
+        <div class="team-card glass-card fade-in stagger-1">
+          <div class="team-avatar">👨‍💼</div>
+          <div class="team-name">PRANAV RAJPOOT</div>
+          <div class="team-role">Founder & CEO</div>
+          <div class="team-bio">Pranav Rajpoot is the founder and CEO of TankmanPro — a service-based company built to provide healthy living while creating employment. He oversees all facets of the business including sales strategy, operations, and growth. With 5+ years of entrepreneurial experience in direct selling across 8 states, Pranav brings deep market insight and leadership to TankmanPro.</div>
+        </div>
+        <div class="team-card glass-card fade-in stagger-2">
+          <div class="team-avatar">👩‍🔬</div>
+          <div class="team-name">SHAGUFTAGUL</div>
+          <div class="team-role">Co-Founder</div>
+          <div class="team-bio">Shaguftagul is a B.Tech graduate in Biotechnology bringing scientific precision to hygiene standards. With 2 years of entrepreneurial experience in direct selling, she co-founded TankmanPro and is also pursuing a PG Diploma in Nutrition & Dietetics and Psychology and Clinical Skills. Her vision: build a meaningful relationship between people and their hygiene.</div>
+        </div>
+      </div>
+
+      <div style="margin-top:5rem;" class="fade-in">
+        <div class="section-tag">Company Overview</div>
+        <h2 class="section-title">TankmanPro at a <span class="highlight">Glance</span></h2>
+        <div class="divider"></div>
+        <div class="why-grid" style="margin-top:2rem;">
+          <div class="why-card glass-card">
+            <div class="why-icon">📅</div>
+            <div class="why-title">Est. 2023</div>
+            <div class="why-text">Founded in 2023 with a clear goal: make professional cleaning accessible to every home and building in India.</div>
+          </div>
+          <div class="why-card glass-card">
+            <div class="why-icon">🗺️</div>
+            <div class="why-title">8+ States</div>
+            <div class="why-text">Operating across Delhi, Maharashtra, Rajasthan, Bareilly, Bihar, Shahjahanpur, Sitapur and more.</div>
+          </div>
+          <div class="why-card glass-card">
+            <div class="why-icon">👥</div>
+            <div class="why-title">Employment Focus</div>
+            <div class="why-text">Creating meaningful employment for local workers while delivering premium services to customers.</div>
+          </div>
+          <div class="why-card glass-card">
+            <div class="why-icon">🏅</div>
+            <div class="why-title">ISO Quality</div>
+            <div class="why-text">All services delivered under ISO quality management standards — certified, trusted, consistent.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ========================
+     PAGE: CONTACT
+========================= -->
+<div class="page" id="page-contact">
+  <div class="page-header">
+    <div class="page-header-content">
+      <div class="breadcrumb">Home <span>/ Contact</span></div>
+      <div class="section-tag" style="justify-content:center; display:flex; width:fit-content; margin: 0 auto 1rem;">Get In Touch</div>
+      <h1 class="section-title" style="margin:0 auto; max-width:600px; text-align:center;">Contact <span class="highlight">Us</span></h1>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info fade-in">
+          <div>
+            <div class="section-tag">Contact Information</div>
+            <h2 class="section-title" style="font-size:1.8rem;">Let's <span class="highlight">Talk</span></h2>
+            <p style="font-family:var(--font-text);color:var(--text-secondary);line-height:1.7;font-size:0.9rem;margin-top:0.5rem;">Have a question or want to book a service? Reach out and we'll get back to you within hours.</p>
+          </div>
+          <div class="contact-item glass-card">
+            <div class="contact-item-icon">📞</div>
+            <div>
+              <div class="contact-item-label">Phone / WhatsApp</div>
+              <div class="contact-item-value">+91 9648175639</div>
+            </div>
+          </div>
+          <div class="contact-item glass-card">
+            <div class="contact-item-icon">✉️</div>
+            <div>
+              <div class="contact-item-label">Email Support</div>
+              <div class="contact-item-value">support@tankmanpro.com</div>
+            </div>
+          </div>
+          <div class="glass-card" style="padding:1.5rem;">
+            <div class="contact-item-label" style="margin-bottom:1rem;">Follow Us</div>
+            <div class="social-links">
+              <a class="social-btn" href="https://www.facebook.com/profile.php?id=61552787808002" target="_blank">📘 Facebook</a>
+              <a class="social-btn" href="https://wa.me/message/4Q3IDWEKUAGWO1" target="_blank">💬 WhatsApp</a>
+              <a class="social-btn" href="https://www.youtube.com/@tankmanpro_" target="_blank">▶️ YouTube</a>
+              <a class="social-btn" href="https://www.instagram.com/tankmanpro.in/" target="_blank">📸 Instagram</a>
+            </div>
+          </div>
+        </div>
+        <div class="fade-in stagger-2">
+          <div class="glass-card form-glass">
+            <div class="section-tag" style="margin-bottom:1.5rem;">Send Message</div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Your Name</label>
+                <input class="form-input" type="text" placeholder="Full name" id="contact-name">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email</label>
+                <input class="form-input" type="email" placeholder="you@example.com" id="contact-email">
+              </div>
+              <div class="form-group full">
+                <label class="form-label">Subject</label>
+                <input class="form-input" type="text" placeholder="How can we help?" id="contact-subject">
+              </div>
+              <div class="form-group full">
+                <label class="form-label">Message</label>
+                <textarea class="form-textarea" placeholder="Type your message..." id="contact-message"></textarea>
+              </div>
+            </div>
+            <button class="btn btn-primary" style="width:100%;" onclick="submitContact()">🚀 Send Message</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ========================
+     PAGE: ACCOUNT
+========================= -->
+<div class="page" id="page-account">
+  <div class="page-header">
+    <div class="page-header-content">
+      <div class="breadcrumb">Home <span>/ My Account</span></div>
+      <div class="section-tag" style="justify-content:center; display:flex; width:fit-content; margin: 0 auto 1rem;">Account</div>
+      <h1 class="section-title" style="margin:0 auto; text-align:center;">My <span class="highlight">Account</span></h1>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="auth-wrap fade-in">
+        <div class="auth-tabs">
+          <button class="auth-tab active" onclick="switchAuthTab('login', this)">Login</button>
+          <button class="auth-tab" onclick="switchAuthTab('register', this)">Register</button>
+        </div>
+        <div class="auth-panel active" id="auth-login">
+          <div class="glass-card form-glass">
+            <div class="form-grid" style="grid-template-columns:1fr;">
+              <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input class="form-input" type="email" placeholder="you@example.com">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Password</label>
+                <input class="form-input" type="password" placeholder="••••••••">
+              </div>
+            </div>
+            <button class="btn btn-primary" style="width:100%;margin-top:0.5rem;" onclick="showToast('🔐 Login feature coming soon!')">Login to Account</button>
+            <p style="text-align:center;margin-top:1.5rem;font-family:var(--font-text);font-size:0.85rem;color:var(--text-muted);">Forgot password? <a href="#" style="color:var(--accent);text-decoration:none;">Reset here</a></p>
+          </div>
+        </div>
+        <div class="auth-panel" id="auth-register">
+          <div class="glass-card form-glass">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">First Name</label>
+                <input class="form-input" type="text" placeholder="First name">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Last Name</label>
+                <input class="form-input" type="text" placeholder="Last name">
+              </div>
+              <div class="form-group full">
+                <label class="form-label">Email Address</label>
+                <input class="form-input" type="email" placeholder="you@example.com">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Phone</label>
+                <input class="form-input" type="tel" placeholder="+91 XXXXX XXXXX">
+              </div>
+              <div class="form-group">
+                <label class="form-label">City</label>
+                <select class="form-select form-input">
+                  <option>Delhi</option><option>Maharashtra</option><option>Rajasthan</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label class="form-label">Password</label>
+                <input class="form-input" type="password" placeholder="Choose a strong password">
+              </div>
+            </div>
+            <button class="btn btn-primary" style="width:100%;margin-top:0.5rem;" onclick="showToast('✅ Registration feature coming soon!')">Create Account</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ========================
+     PAGE: CART
+========================= -->
+<div class="page" id="page-cart">
+  <div class="page-header">
+    <div class="page-header-content">
+      <div class="breadcrumb">Home <span>/ Cart</span></div>
+      <div class="section-tag" style="justify-content:center; display:flex; width:fit-content; margin: 0 auto 1rem;">Your Cart</div>
+      <h1 class="section-title" style="margin:0 auto; text-align:center;">Service <span class="highlight">Cart</span></h1>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="cart-layout" id="cart-layout">
+        <!-- Cart injected by JS -->
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ========================
+     FOOTER
+========================= -->
+<footer id="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo-text">TANKMAN<span>PRO</span></div>
+      <div class="footer-desc">A service-based company providing each kind of cleaning service at your doorstep. We are just one call away — call and services on your doorsteps.</div>
+      <div class="footer-socials">
+        <a class="footer-social" href="https://www.facebook.com/profile.php?id=61552787808002" target="_blank">f</a>
+        <a class="footer-social" href="https://wa.me/message/4Q3IDWEKUAGWO1" target="_blank">💬</a>
+        <a class="footer-social" href="https://www.youtube.com/@tankmanpro_" target="_blank">▶</a>
+        <a class="footer-social" href="https://www.instagram.com/tankmanpro.in/" target="_blank">📸</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Navigation</div>
+      <ul class="footer-links">
+        <li><button onclick="showPage('home')">Home</button></li>
+        <li><button onclick="showPage('services')">Services</button></li>
+        <li><button onclick="showPage('booking')">Booking</button></li>
+        <li><button onclick="showPage('about')">About Us</button></li>
+        <li><button onclick="showPage('contact')">Contact</button></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <ul class="footer-links">
+        <li><a href="#">Water Tank Cleaning</a></li>
+        <li><a href="#">AC Services</a></li>
+        <li><a href="#">Washing Machine</a></li>
+        <li><a href="#">Refrigerator Repair</a></li>
+        <li><a href="#">Plumber Services</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <ul class="footer-links">
+        <li><a href="tel:+919648175639">📞 +91 9648175639</a></li>
+        <li><a href="mailto:support@tankmanpro.com">✉️ support@tankmanpro.com</a></li>
+      </ul>
+      <div style="margin-top:1.5rem;">
+        <div class="footer-col-title">Coverage</div>
+        <ul class="footer-links">
+          <li><a href="#">Delhi</a></li>
+          <li><a href="#">Maharashtra</a></li>
+          <li><a href="#">Rajasthan & UP</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2024 <span>TankmanPro</span>. All Rights Reserved. Founded by Pranav Rajpoot.</div>
+    <a class="footer-phone" href="tel:+919648175639">+91 9648175639</a>
+  </div>
+</footer>
+
+<!-- WHATSAPP FAB -->
+<a id="whatsapp-fab" href="https://wa.me/message/4Q3IDWEKUAGWO1" target="_blank" title="Chat on WhatsApp">💬</a>
+
+<!-- TOAST -->
+<div id="toast">
+  <span id="toast-icon">✅</span>
+  <span id="toast-msg">Done!</span>
+</div>
+
+<script>
+/* ========================
+   DATA
+========================= */
+const SERVICES = [
+  { id:1, name:"Water Tank Cleaning 500–750L", category:"Water Tank Cleaning", price:499, icon:"💧", desc:"Professional cleaning for small residential tanks. Removes sediment, algae, and bacterial build-up.", badge:"badge-tank" },
+  { id:2, name:"Water Tank Cleaning 1000–1500L", category:"Water Tank Cleaning", price:899, icon:"💧", desc:"Mid-size tank deep cleaning with sanitization and water quality certification.", badge:"badge-tank" },
+  { id:3, name:"Water Tank Cleaning 2000–3000L", category:"Water Tank Cleaning", price:1499, icon:"🛢️", desc:"Large tank cleaning for apartments and commercial buildings. Includes full flush and disinfection.", badge:"badge-tank" },
+  { id:4, name:"Water Tank Cleaning 4000–5000L", category:"Water Tank Cleaning", price:2499, icon:"🏗️", desc:"Industrial & large-scale tank cleaning for societies, offices and commercial properties.", badge:"badge-tank" },
+  { id:5, name:"AC Services", category:"Appliance Repair", price:599, icon:"❄️", desc:"Complete AC servicing, gas refilling, filter cleaning and diagnostic checks.", badge:"badge-repair" },
+  { id:6, name:"Washing Machine Services", category:"Appliance Repair", price:null, icon:"🌀", desc:"Washing machine diagnosis, repair, drum cleaning and maintenance service.", badge:"badge-repair" },
+  { id:7, name:"Refrigerator Services", category:"Appliance Repair", price:null, icon:"🧊", desc:"Refrigerator repair, cooling diagnosis, gas refilling and compressor maintenance.", badge:"badge-repair" },
+  { id:8, name:"Plumber Services", category:"Plumbing", price:null, icon:"🔧", desc:"Full plumbing solutions: pipe repair, leak fixing, fixture installation, and more.", badge:"badge-plumb" }
+];
+
+let cart = [];
+
+function renderServices(containerId, limit) {
+  const cont = document.getElementById(containerId);
+  if (!cont) return;
+  const items = limit ? SERVICES.slice(0, limit) : SERVICES;
+  cont.innerHTML = items.map(s => `
+    <div class="service-card glass-card fade-in">
+      <div class="service-badge ${s.badge}">${s.category}</div>
+      <div class="service-icon">${s.icon}</div>
+      <div class="service-name">${s.name}</div>
+      <div class="service-desc">${s.desc}</div>
+      <div class="service-price">
+        ${s.price ? `<span class="currency">₹</span>${s.price.toLocaleString('en-IN')}<span class="unit">/visit</span>` : '<span style="font-size:0.85rem;color:var(--text-secondary);">Contact for Quote</span>'}
+      </div>
+      <div class="service-footer">
+        <div class="service-rating"><span>★★★★★</span> Certified</div>
+        <button class="add-to-cart-btn" onclick="addToCart(${s.id})">
+          ${s.price ? '+ Add to Cart' : '📞 Enquire'}
+        </button>
+      </div>
+    </div>
+  `).join('');
+  observeFadeIns();
+}
+
+/* ========================
+   CART
+========================= */
+function addToCart(id) {
+  const svc = SERVICES.find(s => s.id === id);
+  if (!svc) return;
+  const existing = cart.find(c => c.id === id);
+  if (existing) {
+    existing.qty++;
+    showToast(`✅ +1 ${svc.name}`);
+  } else {
+    cart.push({ ...svc, qty: 1 });
+    showToast(`✅ Added: ${svc.name}`);
+  }
+  updateCartBadge();
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(c => c.id !== id);
+  updateCartBadge();
+  renderCart();
+}
+function changeQty(id, delta) {
+  const item = cart.find(c => c.id === id);
+  if (!item) return;
+  item.qty = Math.max(1, item.qty + delta);
+  renderCart();
+  updateCartBadge();
+}
+
+function updateCartBadge() {
+  const total = cart.reduce((sum, c) => sum + c.qty, 0);
+  document.getElementById('cart-badge').textContent = total;
+}
+
+function renderCart() {
+  const layout = document.getElementById('cart-layout');
+  if (!layout) return;
+  if (!cart.length) {
+    layout.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:4rem;">
+      <div style="font-size:3rem;margin-bottom:1rem;">🛒</div>
+      <div style="font-family:var(--font-display);font-size:1.2rem;color:var(--text-muted);letter-spacing:2px;">Your cart is empty</div>
+      <button class="btn btn-outline" style="margin-top:2rem;" onclick="showPage('services')">Browse Services</button>
+    </div>`;
+    return;
+  }
+  const subtotal = cart.reduce((sum, c) => sum + (c.price || 0) * c.qty, 0);
+  const tax = Math.round(subtotal * 0.18);
+  layout.innerHTML = `
+    <div>
+      <table class="cart-table">
+        <thead><tr>
+          <th>Service</th><th>Price</th><th>Qty</th><th>Total</th><th></th>
+        </tr></thead>
+        <tbody>
+          ${cart.map(item => `
+            <tr>
+              <td>${item.icon} ${item.name}</td>
+              <td class="cart-price">${item.price ? '₹'+item.price.toLocaleString('en-IN') : 'Quote'}</td>
+              <td>
+                <div class="qty-control">
+                  <button class="qty-btn" onclick="changeQty(${item.id},-1)">−</button>
+                  <span class="qty-num">${item.qty}</span>
+                  <button class="qty-btn" onclick="changeQty(${item.id},1)">+</button>
+                </div>
+              </td>
+              <td class="cart-price">${item.price ? '₹'+(item.price*item.qty).toLocaleString('en-IN') : '—'}</td>
+              <td><button class="remove-btn" onclick="removeFromCart(${item.id})">🗑</button></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <div class="glass-card cart-summary">
+        <div class="section-tag" style="margin-bottom:1.5rem;">Order Summary</div>
+        <div class="summary-row"><span class="summary-label">Subtotal</span><span class="cart-price">₹${subtotal.toLocaleString('en-IN')}</span></div>
+        <div class="summary-row"><span class="summary-label">GST (18%)</span><span>₹${tax.toLocaleString('en-IN')}</span></div>
+        <div class="summary-row"><span class="summary-label" style="color:var(--text-primary);font-weight:700;font-size:1rem;">Total</span><span class="summary-total">₹${(subtotal+tax).toLocaleString('en-IN')}</span></div>
+        <button class="btn btn-primary" style="width:100%;margin-top:1.5rem;" onclick="showToast('⚡ Proceeding to checkout — feature coming soon!')">Proceed to Checkout →</button>
+        <button class="btn btn-ghost" style="width:100%;margin-top:0.75rem;" onclick="showPage('services')">← Continue Shopping</button>
+      </div>
+    </div>
+  `;
+}
+
+/* ========================
+   PAGE NAVIGATION
+========================= */
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-'+name)?.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Update nav active state
+  document.querySelectorAll('.nav-links button, .nav-links a').forEach(el => el.classList.remove('active'));
+  const navEl = document.getElementById('nav-'+name);
+  if (navEl) navEl.classList.add('active');
+
+  // Render on demand
+  if (name === 'home') renderServices('home-services-grid', 6);
+  if (name === 'services') renderServices('all-services-grid');
+  if (name === 'cart') renderCart();
+  observeFadeIns();
+}
+
+/* ========================
+   BOOKING
+========================= */
+function openBookingForm(city) {
+  const sel = document.getElementById('book-city');
+  if (sel) sel.value = city;
+  document.getElementById('booking-form-section')?.scrollIntoView({ behavior:'smooth', block:'start' });
+  showToast(`📍 Location set to ${city}`);
+}
+
+function submitBooking() {
+  const name = document.getElementById('book-name')?.value;
+  const phone = document.getElementById('book-phone')?.value;
+  const service = document.getElementById('book-service')?.value;
+  if (!name || !phone || !service) {
+    showToast('⚠️ Please fill required fields');
+    return;
+  }
+  showToast('✅ Booking request sent! We\'ll call you shortly.');
+  document.querySelectorAll('#booking-form-section .form-input, #booking-form-section .form-select, #booking-form-section .form-textarea').forEach(el => el.value = '');
+}
+
+function submitContact() {
+  const name = document.getElementById('contact-name')?.value;
+  const msg = document.getElementById('contact-message')?.value;
+  if (!name || !msg) {
+    showToast('⚠️ Please fill name and message');
+    return;
+  }
+  showToast('✉️ Message sent! We\'ll respond within 24 hours.');
+  ['contact-name','contact-email','contact-subject','contact-message'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+}
+
+/* ========================
+   AUTH TABS
+========================= */
+function switchAuthTab(panel, btn) {
+  document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.auth-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('auth-'+panel)?.classList.add('active');
+}
+
+/* ========================
+   MOBILE MENU
+========================= */
+function toggleMobileMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+/* ========================
+   TOAST
+========================= */
+let toastTimer;
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+/* ========================
+   SCROLL EFFECTS
+========================= */
+function observeFadeIns() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in:not(.visible)').forEach(el => observer.observe(el));
+}
+
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  if (window.scrollY > 40) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+  observeFadeIns();
+});
+
+/* ========================
+   LOADER & INIT
+========================= */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+    renderServices('home-services-grid', 6);
+    observeFadeIns();
+  }, 2200);
+});
+</script>
+
+</body>
+</html>
